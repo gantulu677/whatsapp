@@ -17,7 +17,7 @@ Frontend WhatsApp Inbox berbasis **Vite + React + TypeScript** dengan Supabase d
 Persyaratan: Node.js 22 dan npm.
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -109,6 +109,7 @@ Tabel internal:
 ## Validation
 
 ```bash
+npm ci
 npm run typecheck
 npm run build
 npm run preview
