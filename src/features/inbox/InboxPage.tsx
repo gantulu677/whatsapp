@@ -121,7 +121,7 @@ export function InboxPage() {
       cancelConversationSearch();
       return;
     }
-    const timeout = window.setTimeout(() => void loadAllConversations(), 250);
+    const timeout = window.setTimeout(() => void loadAllConversations(normalized), 250);
     return () => {
       window.clearTimeout(timeout);
       cancelConversationSearch();
