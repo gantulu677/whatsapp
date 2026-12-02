@@ -172,17 +172,38 @@ export function InboxPage() {
   return (
     <section className="inbox-page" aria-label="WhatsApp Inbox">
       <div className="inbox-toolbar">
-        <div>
-          <p className="inbox-eyebrow">WHATSAPP BUSINESS</p>
-          <h1>Inbox</h1>
-          <p className="inbox-account">{account ? account.name : "Memuat akun WhatsApp…"}</p>
-        </div>
-        <div className="inbox-toolbar-actions">
-          <span className={["realtime-indicator", realtimeStatus === "SUBSCRIBED" ? "connected" : ""].join(" ")}>
-            <span aria-hidden="true" />{realtimeStatus === "SUBSCRIBED" ? "Live" : "Menghubungkan"}
-          </span>
-          <button className="icon-button" type="button" onClick={() => void refreshList()} aria-label="Muat ulang percakapan">↻</button>
-        </div>
+        {selectedContactId ? (
+          <div className="conversation-detail-header">
+            <button
+              className="mobile-back-button"
+              type="button"
+              style={{ display: "inline-flex", alignItems: "center", gap: 5, marginRight: 2 }}
+              onClick={() => selectConversation("")}
+              aria-label="Kembali ke daftar percakapan"
+            >
+              ← <span>Kembali</span>
+            </button>
+            <span className="contact-avatar detail-avatar" aria-hidden="true">
+              {(contact?.profile_name ?? contact?.wa_id ?? "?").slice(0, 1).toUpperCase()}
+            </span>
+            <div>
+              <strong>{contact?.profile_name?.trim() || contact?.wa_id || "Memuat kontak…"}</strong>
+              <span>{contact?.wa_id ?? ""}</span>
+            </div>
+          </div>
+        ) : (
+          <div className="inbox-brand" aria-label="WhatsApp">
+            <span className="brand-mark" aria-hidden="true">W</span>
+          </div>
+        )}
+        {!selectedContactId ? (
+          <div className="inbox-toolbar-actions">
+            <span className={["realtime-indicator", realtimeStatus === "SUBSCRIBED" ? "connected" : ""].join(" ")}>
+              <span aria-hidden="true" />{realtimeStatus === "SUBSCRIBED" ? "Live" : "Menghubungkan"}
+            </span>
+            <button className="icon-button" type="button" onClick={() => void refreshList()} aria-label="Muat ulang percakapan" title="Muat ulang">↻</button>
+          </div>
+        ) : null}
       </div>
 
       {error ? (
@@ -251,16 +272,7 @@ export function InboxPage() {
             </div>
           ) : (
             <>
-              <header className="conversation-detail-header">
-                <button className="mobile-back-button" type="button" onClick={() => selectConversation("")}>
-                  ← <span>Kembali</span>
-                </button>
-                <span className="contact-avatar detail-avatar" aria-hidden="true">{(contact?.profile_name ?? contact?.wa_id ?? "?").slice(0, 1).toUpperCase()}</span>
-                <div>
-                  <strong>{contact?.profile_name?.trim() || contact?.wa_id || "Memuat kontak…"}</strong>
-                  <span>{contact?.wa_id ?? ""}</span>
-                </div>
-              </header>
+
 
               <div className="message-list" aria-live="polite" ref={messageListRef}>
                 {detailPagination.has_more ? (
