@@ -173,7 +173,7 @@ export function InboxPage() {
     <section className="inbox-page" aria-label="WhatsApp Inbox">
       <div className="inbox-toolbar">
         {selectedContactId ? (
-          <div className="conversation-detail-header">
+          <div className="conversation-detail-header" style={{ minHeight: 0, padding: 0, border: 0, background: "transparent" }}>
             <button
               className="mobile-back-button"
               type="button"
