@@ -23,7 +23,6 @@ export class InboxApiError extends Error {
   }
 }
 
-const EMPTY_PAGINATION: InboxPagination = { next_cursor: null, has_more: false };
 type Cursor = { timestamp: string; id: string };
 
 function encodeCursor(cursor: Cursor) {
@@ -237,7 +236,8 @@ export async function searchInboxConversations(search: string, limit = 100): Pro
   const term = search.trim();
   if (!term) return [];
   const account = await getActiveAccount();
-  const safe = term.replace(/[,%()]/g, " ").trim();
+  const safe = term.replace(/[,%()_*"\\]/g, " ").trim();
+  if (!safe) return [];
   const contactQuery = supabaseClient
     .from("whatsapp_contacts")
     .select("id,wa_id,profile_name,phone_number_id,last_seen_at")
