@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { isSupabaseConfigured, supabaseClient } from "../../lib/supabase/client";
-import { getInboxDetail, getInboxList, InboxApiError, sendWhatsappMessage } from "./api";
+import { getInboxDetail, getInboxList, searchInboxConversations, InboxApiError, sendWhatsappMessage } from "./api";
 import type {
   InboxAccount,
   InboxContact,
@@ -133,31 +133,16 @@ export function useInbox() {
     }
   }, [updateListPagination]);
 
-  const loadAllConversations = useCallback(async () => {
+  const loadAllConversations = useCallback(async (searchTerm: string) => {
     const requestId = ++searchRequestRef.current;
     setSearchLoading(true);
     setSearchError(null);
     try {
-      const all: InboxConversation[] = [];
-      const seenCursors = new Set<string>();
-      let cursor: string | null = null;
-      let hasMore = true;
-
-      while (hasMore) {
-        const response = await getInboxList(PAGE_SIZE, cursor);
-        if (requestId !== searchRequestRef.current) return;
-        all.push(...response.conversations);
-        const nextCursor = response.pagination?.next_cursor ?? null;
-        hasMore = Boolean(response.pagination?.has_more && nextCursor);
-        if (!hasMore || !nextCursor || seenCursors.has(nextCursor)) break;
-        seenCursors.add(nextCursor);
-        cursor = nextCursor;
-      }
-
-      if (requestId === searchRequestRef.current) setSearchResults(mergeConversations([], all));
+      const results = await searchInboxConversations(searchTerm);
+      if (requestId === searchRequestRef.current) setSearchResults(results);
     } catch (cause) {
       if (requestId === searchRequestRef.current) {
-        setSearchError(cause instanceof Error ? cause.message : "Tidak dapat mencari seluruh percakapan.");
+        setSearchError(cause instanceof Error ? cause.message : "Tidak dapat mencari percakapan.");
       }
     } finally {
       if (requestId === searchRequestRef.current) setSearchLoading(false);
