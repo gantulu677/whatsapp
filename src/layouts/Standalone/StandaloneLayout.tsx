@@ -11,7 +11,7 @@ export function StandaloneLayout({ children, routeId }: { children: ReactNode; r
     <div className="standalone-layout">
       {!isInboxRoute ? <StandaloneHeader /> : null}
       <StandaloneContent>{children}</StandaloneContent>
-      <StandaloneBottomAction routeId={routeId} />
+      {!isInboxRoute ? <StandaloneBottomAction routeId={routeId} /> : null}
     </div>
   );
 }
