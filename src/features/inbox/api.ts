@@ -6,7 +6,6 @@ import type {
   InboxDetailResponse,
   InboxListResponse,
   InboxMessage,
-  InboxPagination,
   SendMessagePayload,
   SendMessageResponse,
 } from "./types";
